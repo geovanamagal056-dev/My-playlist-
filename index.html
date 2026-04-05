@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Meu Universo 💜</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    color: white;
+    text-align: center;
+    background: radial-gradient(circle at bottom, #020024, #090979, #000);
+    overflow-x: hidden;
+}
+
+/* ESTRELAS REALISTAS */
+.stars, .stars2, .stars3 {
+    position: fixed;
+    width: 200%;
+    height: 200%;
+    background-repeat: repeat;
+    animation: moveStars 100s linear infinite;
+}
+
+.stars {
+    background-image: radial-gradient(white 1px, transparent 1px);
+    background-size: 3px 3px;
+    opacity: 0.6;
+}
+
+.stars2 {
+    background-image: radial-gradient(#c084fc 1px, transparent 1px);
+    background-size: 2px 2px;
+    animation-duration: 150s;
+}
+
+.stars3 {
+    background-image: radial-gradient(#ffffff 2px, transparent 2px);
+    background-size: 4px 4px;
+    animation-duration: 200s;
+}
+
+@keyframes moveStars {
+    from {transform: translate(0,0);}
+    to {transform: translate(-1000px, -1000px);}
+}
+
+/* PLANETAS */
+.planet {
+    position: fixed;
+    border-radius: 50%;
+    opacity: 0.7;
+}
+
+.planet1 {
+    width: 120px;
+    height: 120px;
+    background: radial-gradient(circle, #a855f7, #1a0033);
+    top: 10%;
+    left: 5%;
+    animation: rotate 20s linear infinite;
+}
+
+.planet2 {
+    width: 80px;
+    height: 80px;
+    background: radial-gradient(circle, #38bdf8, #020617);
+    bottom: 10%;
+    right: 5%;
+    animation: rotate 30s linear infinite reverse;
+}
+
+@keyframes rotate {
+    from {transform: rotate(0deg);}
+    to {transform: rotate(360deg);}
+}
+
+h1 {
+    margin-top: 40px;
+    font-size: 40px;
+    color: #d8b4fe;
+    text-shadow: 0 0 20px #a855f7;
+}
+
+.playlist {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 20px;
+}
+
+.card {
+    background: rgba(255,255,255,0.08);
+    border-radius: 20px;
+    margin: 15px;
+    width: 220px;
+    padding: 15px;
+    transition: 0.4s;
+    box-shadow: 0 0 15px rgba(168,85,247,0.3);
+}
+
+.card:hover {
+    transform: scale(1.08);
+    box-shadow: 0 0 25px #c084fc;
+}
+
+img {
+    width: 100%;
+    border-radius: 12px;
+}
+
+.music-title {
+    margin-top: 10px;
+    font-weight: bold;
+    color: #e9d5ff;
+}
+
+.lyric {
+    font-size: 13px;
+    margin-top: 5px;
+    color: #ddd;
+    font-style: italic;
+}
+
+.music-btn {
+    position: fixed;
+    top: 15px;
+    right: 15px;
+    background: #a855f7;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 12px;
+    color: white;
+    cursor: pointer;
+    box-shadow: 0 0 10px #a855f7;
+}
+
+footer {
+    margin: 50px 20px;
+    font-size: 20px;
+    color: #c084fc;
+    text-shadow: 0 0 10px #a855f7;
+}
+</style>
+</head>
+
+<body>
+
+<div class="stars"></div>
+<div class="stars2"></div>
+<div class="stars3"></div>
+
+<div class="planet planet1"></div>
+<div class="planet planet2"></div>
+
+<button class="music-btn" onclick="toggleMusic()">🎶 Música</button>
+
+<audio id="music" loop>
+<source src="https://www2.cs.uic.edu/~i101/SoundFiles/ElvisPresley-CantHelpFallingInLove.mp3">
+</audio>
+
+<h1>🌌 Meu Universo em Músicas 🌌</h1>
+
+<div class="playlist">
+
+<div class="card">
+<img src="https://upload.wikimedia.org/wikipedia/en/3/3e/Cigarettes_After_Sex_-_Cry.png">
+<div class="music-title">Sweet</div>
+<div class="lyric">"You're the only good thing in my life..."</div>
+</div>
+
+<div class="card">
+<img src="https://upload.wikimedia.org/wikipedia/en/6/6e/Unchained_Melody.jpg">
+<div class="music-title">Unchained Melody</div>
+<div class="lyric">"Oh, my love..."</div>
+</div>
+
+<div class="card">
+<img src="https://upload.wikimedia.org/wikipedia/en/5/55/Scorpions_-_Crazy_World.jpg">
+<div class="music-title">You & I</div>
+<div class="lyric">"I lose control..."</div>
+</div>
+
+<div class="card">
+<img src="https://upload.wikimedia.org/wikipedia/en/e/e0/Stephen_Sanchez.jpg">
+<div class="music-title">Be More</div>
+<div class="lyric">"I just want to be more..."</div>
+</div>
+
+<div class="card">
+<img src="https://upload.wikimedia.org/wikipedia/en/8/8b/AM_album_cover.png">
+<div class="music-title">I Wanna Be Yours</div>
+<div class="lyric">"I wanna be yours..."</div>
+</div>
+
+<div class="card">
+<img src="https://upload.wikimedia.org/wikipedia/en/3/3e/Cigarettes_After_Sex_-_Cry.png">
+<div class="music-title">Apocalypse</div>
+<div class="lyric">"Your lips..."</div>
+</div>
+
+<div class="card">
+<img src="https://upload.wikimedia.org/wikipedia/en/2/22/Lana_Del_Rey_-_Ultraviolence.png">
+<div class="music-title">Black Beauty</div>
+</div>
+
+<div class="card">
+<img src="https://upload.wikimedia.org/wikipedia/en/2/22/Lana_Del_Rey_-_Ultraviolence.png">
+<div class="music-title">Sad Girl</div>
+</div>
+
+<div class="card">
+<img src="https://upload.wikimedia.org/wikipedia/en/4/4f/John_Legend_-_Love_in_the_Future.png">
+<div class="music-title">All of Me</div>
+</div>
+
+<div class="card">
+<img src="https://upload.wikimedia.org/wikipedia/en/0/0c/Sleeping_at_Last.jpg">
+<div class="music-title">Turning Page</div>
+</div>
+
+<div class="card">
+<img src="https://upload.wikimedia.org/wikipedia/en/2/2f/The_Fray_album.jpg">
+<div class="music-title">Look After You</div>
+</div>
+
+<div class="card">
+<img src="https://upload.wikimedia.org/wikipedia/en/1/13/Born_to_Die_-_The_Paradise_Edition.png">
+<div class="music-title">Video Games</div>
+</div>
+
+</div>
+
+<footer>
+🌌 "No meio do silêncio infinito do universo, foi na sua existência que tudo em mim encontrou som."
+</footer>
+
+<script>
+function toggleMusic() {
+let music = document.getElementById("music");
+music.paused ? music.play() : music.pause();
+}
+</script>
+
+</body>
+  </html>
